@@ -97,7 +97,7 @@ for study,allprot,spe_prot in zip(studies,list_prot,namespeprot) :
     subprocess.run(f"echo 'Study\tVirus name\tID itol tree\tTaxonomy\tInformations\tProtein accesion number\tSize Proteic sequence\t{chain_prot_metadata}Nucleic accession number\tSize Nucleic sequence\tStrand\tStrain\tGeographical region\tHost or vector\tReferences' >{path}{study}/metadata_{study}.txt",shell=True)
     
     subprocess.run(f"echo 'Study\tID itol tree\t{chain_prot}' >{path}{study}/pos_prot_{study}.txt",shell=True)
-
+    subprocess.run(f"echo 'Study\tID itol tree\t{chain_prot}' >{path}{study}/pos_prot_{study}nucl.txt",shell=True)
     with open(f"{path}{study}/sequences_{study}.gb","r") as Datas:
         sp=''
         first_call(path,study,spe_prot)

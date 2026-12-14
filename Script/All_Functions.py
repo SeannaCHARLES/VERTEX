@@ -898,21 +898,21 @@ def nucleic_sequences(study,ID,sequence,debseq,proteins,sp,resfile,path) :
 
     prot_position=dict(zip(proteins, position_proteines))
 
-    
+    pos_nucl=""
     for prot,position in prot_position.items() : 
-
+        print(f"{prot} : {position}")
         name=f"{path}{study}{resfile}{prot.lower()}_{sp}_nucl.fasta"
 
         if not any("ABS" in str(element) for element in position) and not any("nan" in str(element) for element in position) : 
             if "," in str(position[0]) :
                 pos1 = list(map(int, position[0].split(",")))
             else : 
-                pos1=[position[0]]
+                pos1=[int(position[0])]
             if "," in str(position[1]) :
                 pos2 = list(map(int, position[1].split(",")))
             else : 
             
-                pos2=[position[1]]
+                pos2=[int(position[1])]
             pos = pos1 + pos2
 
             
@@ -936,12 +936,13 @@ def nucleic_sequences(study,ID,sequence,debseq,proteins,sp,resfile,path) :
                             compt_AA+=1
 
                             if compt_AA in pos1 and inprot==False :
-                              
+                                pos_nucl+="\t"+str(compt_nu)
                                 mark_prot+=nu
                                 pos1.remove(compt_AA)
                                 inprot=True
+                                
                             elif compt_AA in pos2 and inprot==True :
-                               
+                                pos_nucl+="\t"+str(compt_nu)
                                 mark_prot+=nu
                                 pos2.remove(compt_AA)
                                 inprot=False
@@ -949,6 +950,9 @@ def nucleic_sequences(study,ID,sequence,debseq,proteins,sp,resfile,path) :
             file = open(f"{name}","a")
             file.write(f">{ID}\n{mark_prot}\n")
             file.close()
+    file = open(f"{path}{study}/pos_prot_{study}nucl.txt","a")
+    file.write(f"{study}\t{ID}{pos_nucl}\n")
+    file.close()
 
  
 def nucleic_sequences_OG(study,ID,sequence,debseq,pos_prot,proteins,sp,resfile,path) :

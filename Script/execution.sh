@@ -325,12 +325,12 @@ done
 /usr/bin/python3 "${path}""${path_script}"sep_prot.py "${path}" "${studies[*]}" "${position[*]}" "${names[*]}" "${positionspeOG[*]}" "${start[*]}" "${startspe_OG[*]}" "${proteins[*]}" "${proteinsspe_OG[*]}" "${res_file}" "${studiesspeOG[*]}" "${NUIDspeOG[*]}" "${orgaWIWO[*]}" "${INOUT[*]}" "${protINOUT[*]}"
 
 
-for study in "${studies[@]}"; do
-    
+for study in "${!studies[@]}"; do
+    IFS=$';' read -ra sepprot <<< "${proteins[$study]}" 
     
     for prot in "${sepprot[@]}"; do
-        echo -e "${prot} : " >> "${path}""${study}"/log_file_"${study}".txt
-        logfile  "sep_prot" "${study}" "${path}""${study}""${res_file}""${prot}"_"${study}"_prot.fasta "delete_dbl"
+        echo -e "${prot} : " >> "${path}""${studies[$study]}"/log_file_"${studies[$study]}".txt
+        logfile  "sep_prot" "${studies[$study]}" "${path}""${studies[$study]}""${res_file}""${prot}"_"${studies[$study]}"_prot.fasta "delete_dbl"
     done
 done
 
